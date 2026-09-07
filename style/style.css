@@ -1,0 +1,41 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+a:{
+padding: 35px;
+}
+.button{
+width: 100%;
+}
+.btn-custom-link {
+  color: #fff; /* Your custom color */
+  text-decoration: none;
+}
+h1{
+color:white;
+}
+h6{
+color:white;
+}
+.menu{
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.menu__head{
+    color: #fff;
+    margin-bottom: 0;
+}
+.img-thumbnail-profile{
+    width: 30px;
+    border-radius: 15px;
+    display: block;
+}
+.inactive{
+    color: #fff;
+}
+
+.inactive:hover{
+    color: #acacac;
+}
