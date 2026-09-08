@@ -38,6 +38,12 @@ gap: 10px;
 .contactMessage{
     resize: none;
 }
+.img-box{
+    height: 200px;
+}
+.cart__order{
+    width: 400px;
+}
 .inactive{
     color: #fff;
 }
