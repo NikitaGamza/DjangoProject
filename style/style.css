@@ -33,7 +33,10 @@ gap: 10px;
     display: block;
 }
 .main__item{
-width: 275px;
+    width: 275px;
+}
+.contactMessage{
+    resize: none;
 }
 .inactive{
     color: #fff;
