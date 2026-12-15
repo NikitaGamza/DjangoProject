@@ -1,5 +1,6 @@
 from django.db import models
 
+
 # Create your models here.
 class Category(models.Model):
     title = models.CharField(max_length=100, verbose_name="Category Title")
@@ -9,9 +10,14 @@ class Category(models.Model):
 class Product(models.Model):
     title = models.CharField(max_length=100, verbose_name="Product Title")
     description = models.TextField(verbose_name="Product Description")
-    picture = models.ImageField(upload_to='photos/', verbose_name="Product Image")
-    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='products')
-    price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Product Price")
-    created_at = models.DateField(auto_now_add=True, verbose_name="Product Creation Date")
+    picture = models.ImageField(upload_to="photos/", verbose_name="Product Image")
+    category = models.ForeignKey(
+        Category, on_delete=models.CASCADE, related_name="products"
+    )
+    price = models.DecimalField(
+        max_digits=10, decimal_places=2, verbose_name="Product Price"
+    )
+    created_at = models.DateField(
+        auto_now_add=True, verbose_name="Product Creation Date"
+    )
     updated_at = models.DateField(auto_now=True, verbose_name="Product Update Date")
-
