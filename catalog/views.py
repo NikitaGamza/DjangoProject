@@ -12,8 +12,8 @@ def home(request):
 def contacts(request):
     return render(request, 'contacts.html')
 
-def index(request):
-    product = Product.objects.get(id=1)
+def index(request, product_id):
+    product = Product.objects.get(id=product_id)
     context = {
         'product': product,
     }
