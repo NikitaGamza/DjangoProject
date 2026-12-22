@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Info</title>
+</head>
+<body>
+  <h1>Информация о продукте</h1>
+  <p>Фото:</p>
+  <img src="{{ product.picture }}" alt="{{ priduct.title }}">
+  <p>Наименование: {{ product.title }}</p>
+  <p>Описание: {{ product.description}}</p>
+  <p>Категория: {{ product.category }}</p>
+  <p>Дата создания: {{ product.created_at}}</p>
+  <p>Дата обновления: {{ product.updated_at}}</p>
+  <p>Цена: {{ product.price }}$</p>
+</body>
+</html>
