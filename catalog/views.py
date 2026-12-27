@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from catalog.models import Product
-from django.views.generic import ListView
+from django.views.generic import ListView, DetailView
 
 # Create your views here.
 class ProductListView(ListView):
@@ -9,20 +9,12 @@ class ProductListView(ListView):
     def get_queryset(self):
         return Product.objects.all()
 
+class ProductDetailView(DetailView):
+    model = Product
+    pk_url_kwarg = "product_id"
+    template_name = 'products/index.html'
+    context_object_name = 'product'
 
-# def home(request):
-#     products = Product.objects.all()
-#     context = {
-#         'products': products,
-#     }
-#     return render(request, 'home.html', context=context)
 
 def contacts(request):
     return render(request, 'contacts.html')
-
-def index(request, product_id):
-    product = Product.objects.get(id=product_id)
-    context = {
-        'product': product,
-    }
-    return render(request, 'products/index.html', context=context)
