@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from blog.models import BlogPost
-from django.views.generic import ListView, CreateView, DetailView
+from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 
 # Create your views here.
@@ -45,4 +45,19 @@ class BlogPostCreateView(CreateView):
         "preview",
         "is_published",
     ]
+    success_url = reverse_lazy("blog:list")
+
+# Update - обнова, изменение статьи.
+class BlogPostUpdateView(UpdateView):
+    model = BlogPost
+    fields = ["title", "content", "preview", "is_published"]
+
+    def get_success_url(self):
+        # Перенаправляем на детальную страницу отредактированной статьи.
+        return reverse_lazy("blog:detail", kwargs={"pk": self.object.pk})
+
+
+# Delete - удаление статьи.
+class BlogPostDeleteView(DeleteView):
+    model = BlogPost
     success_url = reverse_lazy("blog:list")
