@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+  <h1>Информация о продукте</h1>
+  <p>Фото:</p>
+  <img src="{{ product.picture }}" alt="{{ priduct.title }}">
+  <p>Наименование: {{ product.title }}</p>
+  <p>Описание: {{ product.description}}</p>
+  <p>Категория: {{ product.category }}</p>
+  <p>Дата создания: {{ product.created_at|date:"d M Y"}}</p>
+  <p>Дата обновления: {{ product.updated_at|date:"d M Y"}}</p>
+  <p>Цена: {{ product.price }}$</p>
+{% endblock %}
