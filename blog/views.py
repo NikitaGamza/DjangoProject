@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from blog.models import BlogPost
-from django.views.generic import ListView, CreateView
+from django.views.generic import ListView, CreateView, DetailView
 from django.urls import reverse_lazy
 
 # Create your views here.
@@ -11,6 +11,30 @@ class BlogPostListView(ListView):
     def get_queryset(self):
         # Показываем только опубликованные статьи.
         return BlogPost.objects.filter(is_published=True).order_by("-created_at")
+
+# Read - детально статью.
+class BlogPostDetailView(DetailView):
+    model = BlogPost
+
+    def get_object(self, queryset=None):
+        # Получаем объект для увеличения его числа.
+        obj = super().get_object(queryset)
+        # Увеличиваем число просмотров статьи.
+        obj.views_count += 1
+        obj.save(update_fields=["views_count"])
+        # Реализуем доп задание.
+        # Отправляем email при достижении 10 просмотров.
+        # if obj.views_count == 10:
+        #     send_mail(
+        #         subject=f'Статья "{obj.title}" набрала 10 просмотров!',
+        #         message=f'Поздравляем! Ваша статья "{obj.title}" достигла 10 просмотров.',
+        #         from_email=settings.DEFAULT_FROM_EMAIL,
+        #         recipient_list=[settings.DEFAULT_FROM_EMAIL],  # Отправляем себе.
+        #         fail_silently=True,
+        #     )
+
+        return obj
+
 
 # Create - создание статьи.
 class BlogPostCreateView(CreateView):
